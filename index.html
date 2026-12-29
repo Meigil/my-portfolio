@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meigilverzy Basa — Front-End &amp; UI/UX Designer, QA Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #FF8DA1;
+      --rose-deep: #d95b74;
+      --rose-ink: #6e2334;
+      --rose-soft: #fff0f3;
+      --rose-mist: #ffe3e8;
+      --canvas: #fffafb;
+      --surface: #ffffff;
+      --ink: #1e1318;
+      --muted: #5c4952;
+      --line: #f3d5dc;
+      --shadow-rose: 0 18px 40px -22px rgba(217, 91, 116, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--canvas);
+    }
+
+    body {
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top scroll progress bar */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 60;
+      background: rgba(255, 141, 161, 0.18);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+      transition: width 0.1s linear;
+    }
+
+    .container {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 3px;
+      z-index: 40;
+      background: rgba(255, 250, 251, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 0.9rem 0.35rem 0.9rem 0.9rem;
+      background: var(--rose);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1.5px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.2s ease;
+    }
+
+    .brand:hover .brand-badge {
+      transform: translate(-1px, -1px);
+    }
+
+    .brand-name { display: block; font-size: 0.9rem; font-weight: 700; line-height: 1.15; }
+    .brand-sub { display: block; font-size: 0.68rem; color: var(--muted); letter-spacing: 0.02em; }
+
+    nav.desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    nav.desktop-nav a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    nav.desktop-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: var(--rose);
+      transition: width 0.2s ease;
+    }
+
+    nav.desktop-nav a:hover { color: var(--ink); }
+    nav.desktop-nav a:hover::after { width: 100%; }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+
+    .btn-rose-outline {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      border: 1.5px solid var(--rose);
+      padding: 0.45rem 1.05rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-rose-outline:hover { background: var(--rose); color: var(--ink); }
+
+    .mobile-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    #mobile-menu {
+      display: none;
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 0.75rem 1.5rem;
+    }
+
+    #mobile-menu.open { display: block; }
+    #mobile-menu a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.6rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    #mobile-menu a:hover { background: var(--rose-soft); }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 141, 161, 0.28), transparent 44%),
+        radial-gradient(circle at 12% 80%, rgba(255, 141, 161, 0.16), transparent 40%),
+        linear-gradient(to right, rgba(255, 141, 161, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 141, 161, 0.08) 1px, transparent 1px);
+      background-size: auto, auto, 32px 32px, 32px 32px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid var(--rose);
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--rose-ink);
+    }
+
+    .pulse-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: var(--rose-deep);
+      box-shadow: 0 0 0 4px rgba(255, 141, 161, 0.35);
+    }
+
+    .hero-title {
+      margin-top: 1.35rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 3.1rem;
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--rose-deep);
+    }
+
+    .hero-subtitle {
+      margin-top: 1rem;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-desc {
+      margin-top: 1.1rem;
+      max-width: 39rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hero-cta {
+      margin-top: 1.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .btn-rose {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 0.78rem 1.55rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-rose:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    /* Stacked Dossier Snapshot */
+    .dossier-wrap {
+      position: relative;
+      padding-top: 0.5rem;
+    }
+
+    .dossier-back {
+      position: absolute;
+      inset: 0.9rem -0.55rem -0.55rem 0.55rem;
+      border-radius: 1.5rem;
+      background: var(--rose);
+      border: 1.5px solid var(--ink);
+      z-index: 0;
+    }
+
+    .dossier-card {
+      position: relative;
+      z-index: 1;
+      border-radius: 1.5rem;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      padding: 1.65rem;
+      box-shadow: var(--shadow-rose);
+    }
+
+    .dossier-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed var(--line);
+      padding-bottom: 0.85rem;
+    }
+
+    .dossier-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      background: var(--rose-soft);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--rose);
+    }
+
+    .dossier-no {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .dossier-list {
+      margin-top: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .dossier-row {
+      padding: 0.75rem 0;
+      border-top: 1px solid var(--rose-mist);
+    }
+
+    .dossier-row:first-child { border-top: none; padding-top: 0; }
+    .dossier-row dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .dossier-row dd { margin-top: 0.2rem; font-weight: 600; color: var(--ink); }
+
+    /* Marquee Strip */
+    .marquee {
+      overflow: hidden;
+      background: var(--rose);
+      color: var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      padding: 0.65rem 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: scrollStrip 24s linear infinite;
+    }
+
+    @keyframes scrollStrip {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* Sections */
+    .section { padding: 4.5rem 0; }
+    .section-tinted {
+      background: var(--rose-soft);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .section-num {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 1.5rem;
+      color: var(--rose-deep);
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-deep);
+    }
+
+    .section-title {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .section-desc {
+      margin-top: 0.65rem;
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Timeline Cards */
+    .timeline {
+      margin-top: 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      border-radius: 1.25rem;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      padding: 1.55rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--rose);
+      box-shadow: var(--shadow-rose);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      border: 1px solid var(--rose);
+      padding: 0.2rem 0.7rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .pill.soft {
+      background: #fff;
+      border-color: var(--line);
+      color: var(--muted);
+    }
+
+    .card h3 { margin-top: 0.55rem; font-size: 1.12rem; font-weight: 700; }
+    .card-meta { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .card ul { margin-top: 0.85rem; padding-left: 1.2rem; font-size: 0.88rem; color: var(--muted); }
+    .card ul li + li { margin-top: 0.45rem; }
+
+    /* Projects */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+    }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 0.45rem 0.95rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover { border-color: var(--rose); }
+    .filter-btn.active {
+      background: var(--rose);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .count-badge {
+      font-size: 0.7rem;
+      padding: 0.05rem 0.42rem;
+      border-radius: 999px;
+      background: rgba(30, 19, 24, 0.09);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.35rem; margin-top: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1.35rem; margin-top: 2rem; }
+
+    .project-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .project-card:hover::before { opacity: 1; }
+
+    .inspect-hint {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .tags { margin-top: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.42rem; }
+
+    .tag {
+      border-radius: 0.55rem;
+      background: var(--rose-soft);
+      color: var(--rose-ink);
+      border: 1px solid var(--rose-mist);
+      padding: 0.3rem 0.68rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .tag.solid {
+      background: var(--rose);
+      color: var(--ink);
+      border-color: var(--rose);
+    }
+
+    /* Credentials */
+    .cred-index {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--rose);
+      line-height: 1;
+    }
+
+    /* Contact Dock */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+      max-width: 46rem;
+    }
+
+    .contact-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-radius: 1.1rem;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      padding: 1rem 1.3rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-box:hover { border-color: var(--rose); }
+    .contact-box small { display: block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rose-deep); }
+    .contact-box a, .contact-box p { font-size: 0.94rem; font-weight: 700; color: var(--ink); }
+
+    .copy-btn {
+      border-radius: 0.7rem;
+      border: 1.5px solid var(--ink);
+      background: var(--rose-soft);
+      color: var(--ink);
+      padding: 0.42rem 0.85rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .copy-btn:hover { background: var(--rose); }
+
+    footer {
+      background: #fff;
+      border-top: 1.5px solid var(--line);
+      padding: 1.5rem 0;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(30, 19, 24, 0.55);
+      backdrop-filter: blur(8px);
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-content {
+      position: relative;
+      width: 100%;
+      max-width: 40rem;
+      border-radius: 1.5rem;
+      background: #fff;
+      border: 2px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--rose);
+      padding: 2rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem;
+      right: 1.2rem;
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: var(--rose-soft);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { background: var(--rose); }
+
+    #toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 80;
+      border-radius: 0.85rem;
+      background: var(--ink);
+      color: #fff;
+      border: 1.5px solid var(--rose);
+      padding: 0.65rem 1.05rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(1rem);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 640px) {
+      .hero-title { font-size: 3.85rem; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 768px) {
+      nav.desktop-nav { display: flex; }
+      .mobile-btn { display: none; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .span-2 { grid-column: span 2; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero { padding: 5.5rem 0 4.5rem; }
+      .hero-grid { grid-template-columns: 7.2fr 4.8fr; gap: 3rem; }
+      .hero-title { font-size: 4.35rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#top" class="brand">
+        <span class="brand-badge">MB</span>
+        <span>
+          <span class="brand-name">Meigilverzy Basa</span>
+          <span class="brand-sub">Rose Edition &middot; UI/UX &amp; QA</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-rose-outline">Contact</a>
+        <button id="mobile-menu-btn" class="mobile-btn" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-menu">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section id="about" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span>
+            Open to OJT / Internship &amp; Corporate Opportunities
+          </div>
+
+          <h1 class="hero-title">Meigilverzy <em>Basa</em></h1>
+
+          <p class="hero-subtitle">
+            Front-End &amp; UI/UX Designer &middot; Manual QA Tester &middot; 4th-Year BS Computer Science Student
+          </p>
+
+          <p class="hero-desc">
+            Based in General Trias, Cavite, Philippines. I craft clear, accessible interfaces, validate software quality through structured manual testing, and translate complex workflows into reliable system documentation.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn-rose">Explore Projects &rarr;</a>
+          </div>
+        </div>
+
+        <aside class="dossier-wrap">
+          <div class="dossier-back" aria-hidden="true"></div>
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <span class="dossier-tag">Studio Dossier</span>
+              <span class="dossier-no">NO. 2026-MB</span>
+            </div>
+            <dl class="dossier-list">
+              <div class="dossier-row">
+                <dt>Education</dt>
+                <dd>BS Computer Science, STI College Dasmariñas</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Recent Role</dt>
+                <dd>IT Intern — P.C.M. Cosmetic Products Trading (2026)</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Core Strengths</dt>
+                <dd>Figma, Responsive UI, Manual QA, Documentation</dd>
+              </div>
+              <div class="dossier-row">
+                <dt>Location</dt>
+                <dd>General Trias, Cavite, PH</dd>
+              </div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Ribbon Strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Figma &amp; Wireframing</span>
+        <span>&bull;</span>
+        <span>Manual QA Testing</span>
+        <span>&bull;</span>
+        <span>Responsive Web UI</span>
+        <span>&bull;</span>
+        <span>System Documentation</span>
+        <span>&bull;</span>
+        <span>Roboflow &amp; PyTorch</span>
+        <span>&bull;</span>
+        <span>Java NC III Candidate</span>
+        <span>&bull;</span>
+        <span>Figma &amp; Wireframing</span>
+        <span>&bull;</span>
+        <span>Manual QA Testing</span>
+        <span>&bull;</span>
+        <span>Responsive Web UI</span>
+        <span>&bull;</span>
+        <span>System Documentation</span>
+        <span>&bull;</span>
+        <span>Roboflow &amp; PyTorch</span>
+        <span>&bull;</span>
+        <span>Java NC III Candidate</span>
+      </div>
+    </div>
+
+    <!-- Experience & Education -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <div>
+            <p class="eyebrow">Background</p>
+            <h2 class="section-title">Experience &amp; Education</h2>
+          </div>
+        </div>
+        <p class="section-desc">
+          Practical internship experience paired with computer science coursework and an interdisciplinary humanities foundation.
+        </p>
+
+        <div class="timeline">
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="pill">Work Experience</span>
+                <h3>IT Intern — P.C.M. Cosmetic Products Trading</h3>
+                <p class="card-meta">Dasmariñas, Cavite</p>
+              </div>
+              <span class="pill soft">2026</span>
+            </div>
+            <ul>
+              <li>Updated the company&rsquo;s official website to keep information accurate, current, and user-friendly.</li>
+              <li>Created product visuals, promotional materials, and video content for marketing campaigns while following brand guidelines.</li>
+              <li>Assisted with IT-related tasks and supported digital marketing activities across social media platforms.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="pill soft">Education</span>
+                <h3>Bachelor of Science in Computer Science — STI College Dasmariñas</h3>
+                <p class="card-meta">Dasmariñas, Cavite</p>
+              </div>
+              <span class="pill soft">2023 &ndash; Present</span>
+            </div>
+            <p style="margin-top:0.8rem;font-size:0.88rem;color:var(--muted);">
+              <strong style="color:var(--ink);">Relevant Coursework:</strong> Front-End Development, UI/UX Design, Software Testing, System Documentation, Java Programming.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div>
+                <span class="pill soft">Education</span>
+                <h3>Senior High School (HUMSS) — Fiat Lux Academe</h3>
+                <p class="card-meta">Dasmariñas, Cavite</p>
+              </div>
+              <span class="pill soft">2021 &ndash; 2023</span>
+            </div>
+            <p style="margin-top:0.7rem;font-size:0.88rem;color:var(--muted);">
+              Humanities and Social Sciences strand, strengthening research, communication, and user-centered analytical writing.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section section-tinted">
+      <div class="container">
+        <div class="filter-row">
+          <div>
+            <div class="section-head">
+              <span class="section-num">02</span>
+              <div>
+                <p class="eyebrow">Selected Work</p>
+                <h2 class="section-title">Projects Showcase</h2>
+              </div>
+            </div>
+            <p class="section-desc">Click any card to inspect architecture notes, deliverables, and QA/design highlights.</p>
+          </div>
+          <div class="filters" id="project-filters">
+            <button data-filter="all" class="filter-btn active">All <span class="count-badge" data-count="all">4</span></button>
+            <button data-filter="uiux" class="filter-btn">UI/UX &amp; Front-End <span class="count-badge" data-count="uiux">4</span></button>
+            <button data-filter="qa-ai" class="filter-btn">QA &amp; AI <span class="count-badge" data-count="qa-ai">1</span></button>
+            <button data-filter="game-ui" class="filter-btn">Game UI <span class="count-badge" data-count="game-ui">1</span></button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- Credentials -->
+    <section id="credentials" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">03</span>
+          <div>
+            <p class="eyebrow">Credentials</p>
+            <h2 class="section-title">Certifications &amp; Seminars</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-top">
+              <span class="cred-index">i.</span>
+              <span class="pill">TESDA &middot; 2026</span>
+            </div>
+            <h3>TESDA Certificate of Training: NC III Java Programming</h3>
+            <p style="margin-top:0.55rem;font-size:0.88rem;color:var(--muted);">
+              Completed structured Java programming training modules in preparation for NC III assessment.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="cred-index">ii.</span>
+              <span class="pill">Academic &middot; 2024</span>
+            </div>
+            <h3>Certificate of Completion: Java Fundamentals</h3>
+            <p style="margin-top:0.55rem;font-size:0.88rem;color:var(--muted);">
+              Completed Java fundamentals training as part of undergraduate Computer Science coursework.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-top">
+              <span class="cred-index">iii.</span>
+              <span class="pill">Seminars &middot; 2024, 2025</span>
+            </div>
+            <h3>Cybersecurity Seminar Series</h3>
+            <p style="margin-top:0.55rem;font-size:0.88rem;color:var(--muted);">
+              Attended sessions covering data privacy, secure coding practices, threat awareness, and foundational network security.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">04</span>
+          <div>
+            <p class="eyebrow">Capabilities</p>
+            <h2 class="section-title">Skills Matrix</h2>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="eyebrow">Programming &amp; Web</span>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Java</span>
+              <span class="tag">Python</span><span class="tag">C#</span><span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Tools &amp; Technologies</span>
+            <div class="tags">
+              <span class="tag solid">Git</span><span class="tag solid">Android Studio</span>
+              <span class="tag solid">Visual Studio</span><span class="tag solid">Unity 2019</span>
+              <span class="tag solid">Figma</span><span class="tag solid">Roboflow</span>
+              <span class="tag solid">PyTorch</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">UI/UX &amp; Design</span>
+            <div class="tags">
+              <span class="tag">UI/UX Interface Design</span><span class="tag">Web Design</span>
+              <span class="tag">Wireframing</span><span class="tag">Front-End Design Principles</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <span class="eyebrow">Testing &amp; Documentation</span>
+            <div class="tags">
+              <span class="tag">Manual QA Testing</span><span class="tag">Test Case Execution</span>
+              <span class="tag">System Documentation</span>
+            </div>
+          </div>
+
+          <div class="card span-2">
+            <span class="eyebrow">Soft Skills</span>
+            <div class="tags">
+              <span class="tag">Communication</span><span class="tag">Teamwork</span>
+              <span class="tag">Problem Solving</span><span class="tag">Creative Thinking</span>
+              <span class="tag">Attention to Detail</span><span class="tag">Time Management</span>
+              <span class="tag">Multitasking</span><span class="tag">Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-num">05</span>
+          <div>
+            <p class="eyebrow">Contact</p>
+            <h2 class="section-title">Let&rsquo;s Work Together</h2>
+          </div>
+        </div>
+        <p class="section-desc">
+          Available for OJT/internship placements, junior front-end or UI/UX roles, and manual QA opportunities.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <div><small>Phone</small><a href="tel:+639209260387">+63 920 926 0387</a></div>
+            <button class="copy-btn" data-copy="+63 920 926 0387">Copy</button>
+          </div>
+          <div class="contact-box">
+            <div><small>Email</small><a href="mailto:meigilverzy06@gmail.com">meigilverzy06@gmail.com</a></div>
+            <button class="copy-btn" data-copy="meigilverzy06@gmail.com">Copy</button>
+          </div>
+          <div class="contact-box">
+            <div><small>Location</small><p>General Trias, Cavite, Philippines</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Meigilverzy Basa. All rights reserved.</p>
+      <p>General Trias, Cavite &middot; BS Computer Science</p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <button id="close-modal-btn" class="modal-close" aria-label="Close">✕</button>
+      <span id="modal-category" class="pill"></span>
+      <h3 id="modal-title" style="margin-top:0.75rem;font-family:'Fraunces',Georgia,serif;font-size:2rem;"></h3>
+      <p id="modal-summary" style="margin-top:0.65rem;font-size:0.92rem;color:var(--muted);"></p>
+      <h4 style="margin-top:1.25rem;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--rose-deep);">Key Deliverables &amp; Highlights</h4>
+      <ul id="modal-highlights" style="margin-top:0.5rem;padding-left:1.25rem;font-size:0.88rem;color:var(--ink);"></ul>
+      <div id="modal-tags" class="tags"></div>
+    </div>
+  </div>
+
+  <div id="toast">Copied to clipboard</div>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'uniscan',
+        title: 'UniScan Thesis Project',
+        categoryLabel: 'QA & AI',
+        filters: ['qa-ai', 'uiux'],
+        shortDesc: 'Responsive web interfaces, wireframes, Roboflow labeling, PyTorch CV workflows, manual QA testing, and system documentation for uniform compliance at STI College Dasmariñas.',
+        summary: 'Thesis project focused on an AI-powered uniform compliance monitoring system at STI College Dasmariñas, combining interface design, dataset preparation, and structured QA documentation.',
+        highlights: [
+          'Designed responsive web interfaces and wireframes for monitoring workflows.',
+          'Assisted with uniform dataset labeling using Roboflow and supported computer vision workflows using PyTorch.',
+          'Performed manual quality assurance testing and prepared system documentation, workflow notes, and test summaries.'
+        ],
+        tags: ['Wireframing', 'Responsive Web UI', 'Roboflow', 'PyTorch', 'Manual QA', 'System Documentation']
+      },
+      {
+        id: 'unwaste',
+        title: 'UNWASTE Application',
+        categoryLabel: 'UI/UX & Front-End',
+        filters: ['uiux'],
+        shortDesc: 'Front-end Android screens translated from Figma for surplus item listing and reselling, including home feed, filters, item details, upload flow, messaging, and profile.',
+        summary: 'Mobile application concept and front-end implementation centered on listing and reselling surplus items with a clear, consistent visual hierarchy.',
+        highlights: [
+          'Developed front-end Android screens from Figma designs across core user journeys.',
+          'Built layouts for home feed, category filters, item details, upload flow, messaging, notifications, settings, and profile.'
+        ],
+        tags: ['Figma', 'Android Studio', 'Mobile UI', 'Visual Hierarchy']
+      },
+      {
+        id: 'groupmate',
+        title: 'GroupMate Application',
+        categoryLabel: 'UI/UX & Front-End',
+        filters: ['uiux'],
+        shortDesc: 'Student collaboration app interface designed to organize group tasks, member roles, and academic schedules cleanly.',
+        summary: 'Application interface design focused on helping students coordinate group projects, track task ownership, and stay aligned on deadlines.',
+        highlights: [
+          'Designed clean mobile screens and navigation flows in Figma.',
+          'Prioritized readability and quick task status checks for student teams.'
+        ],
+        tags: ['Figma', 'UI/UX Design', 'Wireframing', 'Mobile UI']
+      },
+      {
+        id: 'anomaly',
+        title: 'Anomaly (Horror Game)',
+        categoryLabel: 'Game UI',
+        filters: ['game-ui', 'uiux'],
+        shortDesc: 'Atmospheric user interface design for a horror game project, emphasizing minimal HUD clutter and high-contrast visual cues.',
+        summary: 'Interface design for a horror game experience built to support immersion while keeping controls and prompts clear.',
+        highlights: [
+          'Created menu screens, HUD layouts, and interactive prompt styles matching the dark theme.',
+          'Focused on readability and tension-friendly typography.'
+        ],
+        tags: ['Game UI', 'HUD Design', 'Unity 2019', 'Visual Direction']
+      }
+    ];
+
+    const grid = document.getElementById('projects-grid');
+    const modal = document.getElementById('project-modal');
+
+    function updateCounts() {
+      document.querySelectorAll('.count-badge').forEach(badge => {
+        const key = badge.dataset.count;
+        badge.textContent = key === 'all'
+          ? PROJECTS.length
+          : PROJECTS.filter(p => p.filters.includes(key)).length;
+      });
+    }
+
+    function renderProjects(filter = 'all') {
+      const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.filters.includes(filter));
+      grid.innerHTML = list.map(p => `
+        <article class="card project-card" data-id="${p.id}">
+          <div>
+            <span class="pill">${p.categoryLabel}</span>
+            <h3>${p.title}</h3>
+            <p style="margin-top:0.5rem;font-size:0.88rem;color:var(--muted);">${p.shortDesc}</p>
+          </div>
+          <div>
+            <div class="tags">${p.tags.slice(0, 4).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+            <p class="inspect-hint">Inspect case notes &rarr;</p>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', () => openModal(card.dataset.id));
+      });
+    }
+
+    function openModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('modal-category').textContent = p.categoryLabel;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-summary').textContent = p.summary;
+      document.getElementById('modal-highlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('modal-tags').innerHTML = p.tags.map(t => `<span class="tag solid">${t}</span>`).join('');
+      modal.classList.add('open');
+    }
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('open');
+    });
+
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(btn.dataset.copy);
+        const toast = document.getElementById('toast');
+        toast.textContent = `Copied: ${btn.dataset.copy}`;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const pct = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }, { passive: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    updateCounts();
+    renderProjects();
+  </script>
+</body>
+</html>
